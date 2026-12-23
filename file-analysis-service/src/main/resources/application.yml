@@ -1,0 +1,6 @@
+server:
+  port: 8082
+
+fizbuild:
+  clients:
+    store-base-url: http://localhost:8081

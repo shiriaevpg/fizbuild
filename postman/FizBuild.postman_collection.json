@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "FizBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "storeUrl", "value": "http://localhost:8081" },
+    { "key": "analyzeUrl", "value": "http://localhost:8082" },
+    { "key": "assignmentId", "value": "hw2-rest" }
+  ],
+  "item": [
+    {
+      "name": "Gateway: submit solution",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "studentName", "value": "Ivan Ivanov", "type": "text" },
+            { "key": "assignmentId", "value": "{{assignmentId}}", "type": "text" },
+            { "key": "file", "type": "file", "src": [] }
+          ]
+        },
+        "url": { "raw": "{{gatewayUrl}}/submissions", "host": ["{{gatewayUrl}}"], "path": ["submissions"] }
+      }
+    },
+    {
+      "name": "Gateway: assignment reports",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{gatewayUrl}}/assignments/{{assignmentId}}/reports",
+          "host": ["{{gatewayUrl}}"],
+          "path": ["assignments", "{{assignmentId}}", "reports"]
+        }
+      }
+    },
+    {
+      "name": "Store: download artifact",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{storeUrl}}/artifacts/:artifactId",
+          "host": ["{{storeUrl}}"],
+          "path": ["artifacts", ":artifactId"],
+          "variable": [{ "key": "artifactId", "value": "" }]
+        }
+      }
+    },
+    {
+      "name": "Analyze: assignment reports (direct)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{analyzeUrl}}/assignments/{{assignmentId}}/reports",
+          "host": ["{{analyzeUrl}}"],
+          "path": ["assignments", "{{assignmentId}}", "reports"]
+        }
+      }
+    }
+  ]
+}
